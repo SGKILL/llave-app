@@ -10,7 +10,7 @@ import { ScrollProgress } from '@/components/ScrollProgress';
 import { SpaceNav } from '@/components/SpaceNav';
 
 const TITLE = 'Llave · Autenticador TOTP soberano para empresas';
-const OG_IMAGE = `${site.url}/og.png`;
+const OG_IMAGE = `${site.url}/og.jpg`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
