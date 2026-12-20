@@ -13,7 +13,7 @@ export function HowItWorks() {
               Tres pasos, ninguno depende de una nube.
             </h2>
             <p className="section-sub">
-              De la semilla al código verificado: todo el cálculo ocurre donde debe ocurrir.
+              De la semilla al código verificado en segundos, sin salir de tu dispositivo.
             </p>
           </Reveal>
           <Reveal delay={0.1}>

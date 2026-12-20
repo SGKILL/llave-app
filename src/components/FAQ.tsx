@@ -17,7 +17,7 @@ export function FAQ() {
           <Reveal className="lead-block">
             <p className="eyebrow">FAQ</p>
             <h2 className="section-title" id="faq-title">
-              Preguntas que hará tu equipo.
+              Lo que seguramente quieres saber.
             </h2>
           </Reveal>
         </div>

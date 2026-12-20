@@ -36,7 +36,7 @@ export function DocumentsSection() {
           <Reveal className="lead-block">
             <p className="eyebrow">Documentos</p>
             <h2 className="section-title" id="documentos-title">
-              El dossier técnico, en PDF real.
+              Todo lo que tu equipo necesita para decidir.
             </h2>
             <p className="section-sub">
               Todo lo que un comprador necesita para evaluar Llave sin pedir una llamada: qué es,

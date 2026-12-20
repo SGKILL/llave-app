@@ -20,14 +20,14 @@ export function ScreenshotGallery() {
               La app real, no un mockup.
             </h2>
             <p className="section-sub">
-              Diez pantallas capturadas ejecutando la app en web a 390 × 844. Toca cualquiera para
-              ampliarla.
+              Diez pantallas reales de la app en funcionamiento. Toca cualquiera para verla en
+              grande.
             </p>
           </Reveal>
           <Reveal delay={0.1}>
             <span className="chip">
               <span className="dot" aria-hidden="true" />
-              390 × 844 · DPR 2
+              Capturas reales
             </span>
           </Reveal>
         </div>

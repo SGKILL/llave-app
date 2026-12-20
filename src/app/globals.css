@@ -2139,3 +2139,141 @@ button {
     gap: 14px;
   }
 }
+
+/* ============================================================
+   Alcance Venezuela: resaltado, tiles interactivos y detalle
+   ============================================================ */
+.ve-mark {
+  color: var(--ink);
+  background: linear-gradient(180deg, transparent 60%, rgba(255, 206, 0, 0.55) 60%);
+  padding-inline: 3px;
+  border-radius: 2px;
+}
+
+.scope-tile {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  appearance: none;
+}
+
+.scope-tile[data-active="true"] {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(255, 206, 0, 0.22), 0 18px 32px -26px rgba(12, 21, 38, 0.5);
+}
+
+.scope-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(47, 107, 255, 0.13), rgba(255, 206, 0, 0.16));
+  color: var(--blue-ink);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.scope-tile[data-active="true"] .scope-icon {
+  background: rgba(255, 206, 0, 0.28);
+  color: #6b4f00;
+}
+
+.scope-detail {
+  overflow: hidden;
+}
+
+.scope-detail-inner {
+  margin-top: 18px;
+  border: 1px solid var(--paper-line);
+  background: #fff;
+  border-radius: var(--radius-m);
+  padding: 20px 22px;
+  box-shadow: 0 26px 48px -38px rgba(12, 21, 38, 0.4);
+}
+
+.scope-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.scope-detail-head h4 {
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 2px;
+}
+
+.scope-detail-icon {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--paper-2);
+  color: var(--blue-ink);
+}
+
+.scope-detail-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.scope-close {
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--paper-line);
+  background: #fff;
+  color: var(--ink-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.scope-close:hover {
+  border-color: var(--paper-line-strong);
+  color: var(--ink);
+}
+
+.scope-detail-inner > p {
+  color: var(--ink-muted);
+  font-size: 13.5px;
+  line-height: 1.65;
+  margin-bottom: 14px;
+}
+
+.scope-flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.scope-flow li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border: 1px solid var(--paper-line);
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 5px 11px;
+}
+
+.flow-index {
+  color: var(--gold-ink);
+  font-weight: 700;
+}

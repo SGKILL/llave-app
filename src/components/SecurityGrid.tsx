@@ -30,7 +30,7 @@ export function SecurityGrid() {
           <Reveal className="lead-block">
             <p className="eyebrow">Seguridad</p>
             <h2 className="section-title" id="seguridad-title">
-              Controles que puedes señalar en una auditoría.
+              Seguridad que puedes mostrar, no solo prometer.
             </h2>
             <p className="section-sub">
               Ocho mecanismos verificables, desde el PIN hasta la sesión del backend. Tu semilla,

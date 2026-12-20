@@ -10,11 +10,11 @@ export function Plans() {
           <Reveal className="lead-block">
             <p className="eyebrow">Planes</p>
             <h2 className="section-title" id="planes-title">
-              Piloto, empresa o soberano.
+              Elige cómo empezar.
             </h2>
             <p className="section-sub">
-              Sin precios inventados: cada modalidad se cotiza según alcance, usuarios y soporte.
-              Los datos comerciales viven en un solo archivo editable.
+              Cada modalidad se cotiza según alcance, usuarios y soporte. Sin precios inventados ni
+              sorpresas: los datos comerciales viven en un solo lugar.
             </p>
           </Reveal>
         </div>

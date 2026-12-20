@@ -9,8 +9,12 @@ import { Intro } from '@/components/Intro';
 import { ScrollProgress } from '@/components/ScrollProgress';
 import { SpaceNav } from '@/components/SpaceNav';
 
+const TITLE = 'Llave · Autenticador TOTP soberano para empresas';
+const OG_IMAGE = `${site.url}/og.png`;
+
 export const metadata: Metadata = {
-  title: 'Llave · Autenticador TOTP soberano para empresas',
+  metadataBase: new URL(site.url),
+  title: TITLE,
   description: site.description,
   applicationName: 'Llave',
   authors: [{ name: 'Llave' }],
@@ -26,10 +30,26 @@ export const metadata: Metadata = {
     'bóveda de respaldos',
   ],
   openGraph: {
-    title: 'Llave · Autenticador TOTP soberano para empresas',
+    title: TITLE,
     description: site.description,
     type: 'website',
     locale: 'es_ES',
+    siteName: 'Llave',
+    url: site.url,
+    images: [
+      {
+        url: OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: 'Llave - Tu segundo factor, bajo tu control',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: site.description,
+    images: [OG_IMAGE],
   },
   robots: { index: true, follow: true },
 };

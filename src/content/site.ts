@@ -8,7 +8,7 @@ export const site = {
   tagline: 'Tu segundo factor, bajo tu control.',
   description:
     'Llave es el autenticador TOTP soberano para empresas: códigos en el dispositivo, cifrado local y servidor propio. Sin nube de terceros.',
-  url: 'https://llave.example',
+  url: 'https://sgkill.github.io/llave-app',
   contact: {
     email: 'llave.app@atomicmail.io',
     location: 'Venezuela', // opcional
@@ -73,11 +73,11 @@ export const site = {
   faq: [
     {
       q: '¿Funciona sin internet?',
-      a: 'Sí. Los códigos TOTP se calculan en el dispositivo con la semilla cifrada local. El servicio soberano es opcional: solo se necesita para inscribir cuentas contra el servidor, verificar sesiones o usar la bóveda de respaldos.',
+      a: 'Sí, y ese es el punto: los códigos TOTP se calculan en el dispositivo con la semilla cifrada local. El servicio soberano es opcional; solo hace falta para inscribir cuentas contra el servidor, verificar sesiones o usar la bóveda de respaldos.',
     },
     {
       q: '¿Dónde vive el servidor?',
-      a: 'Donde la organización decida: on-premise, en su propio cloud o en una red privada. Llave no exige ninguna nube de terceros ni proveedor de identidad externo.',
+      a: 'Donde tú decidas: on-premise, en tu propio cloud o en una red privada. Llave no exige nube de terceros ni proveedor de identidad externo.',
     },
     {
       q: '¿Cómo se integra con nuestro proveedor de identidad?',
@@ -85,15 +85,15 @@ export const site = {
     },
     {
       q: '¿Qué pasa si se pierde un teléfono?',
-      a: 'El contenido está cifrado con una clave envuelta por el PIN y se bloquea al perder foco o tras inactividad. El usuario puede restaurar desde su respaldo cifrado en un teléfono nuevo; sin el PIN del respaldo no hay recuperación posible, tampoco por parte del servidor.',
+      a: 'El teléfono perdido no expone tus semillas: el contenido está cifrado y se bloquea al perder foco o tras inactividad. Con el respaldo cifrado se restaura en un teléfono nuevo usando el PIN del usuario.',
     },
     {
       q: '¿Los respaldos son recuperables por la empresa?',
-      a: 'No. La bóveda guarda un sobre cifrado que el servidor no puede descifrar. La recuperación corresponde al usuario con su PIN. Es el compromiso deliberado del diseño local-first.',
+      a: 'Solo el usuario puede recuperarlos: el servidor custodia un sobre cifrado que no puede descifrar, así que ni la empresa ni un atacante con la base de datos pueden leerlo. Es el compromiso deliberado del diseño local-first.',
     },
     {
       q: '¿Puedo desplegarlo on-premise?',
-      a: 'Sí. El backend es un binario Rust con SQLite y variables de entorno documentadas. La guía de despliegue pública describe requisitos, arranque, bóveda y operación.',
+      a: 'Sí: el backend es un binario Rust con SQLite y variables de entorno documentadas. La guía de despliegue pública describe requisitos, arranque, bóveda y operación.',
     },
   ],
 } as const;
