@@ -33,7 +33,7 @@ export function Vision() {
           </div>
 
           <div className="vision-need">
-            <span className="need-label">La necesidad que cubre</span>
+            <span className="need-label">¿Qué resuelve Llave?</span>
             <p>{vision.need}</p>
           </div>
         </Reveal>

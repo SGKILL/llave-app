@@ -216,7 +216,7 @@ export const vision = {
     { label: 'Después', text: 'Menos contraseñas que recordar' },
     { label: 'Siempre', text: 'Semilla local, servidor tuyo' },
   ],
-  need: 'Cubre la necesidad de un segundo factor que no dependa de una nube extranjera, que funcione sin internet y que una empresa pueda alojar en su propio país.',
+  need: 'Un segundo factor que no dependa de una nube extranjera, que funcione sin internet y que tu empresa pueda alojar en su propio país. La semilla se queda en el dispositivo; el servidor, en tus manos.',
   stats: [
     { value: 'USD 0', label: 'costo de desarrollo' },
     { value: '23 MB', label: 'peso de la app' },

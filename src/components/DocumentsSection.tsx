@@ -39,8 +39,8 @@ export function DocumentsSection() {
               Todo lo que tu equipo necesita para decidir.
             </h2>
             <p className="section-sub">
-              Todo lo que un comprador necesita para evaluar Llave sin pedir una llamada: qué es,
-              cómo protege, cómo se despliega y cómo se contrata.
+              Cuatro documentos para evaluar a Llave con calma: qué es, cómo protege, cómo se
+              despliega y cómo se contrata.
             </p>
           </Reveal>
           <Reveal delay={0.1}>
