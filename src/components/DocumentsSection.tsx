@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { Download, FileText, Maximize2 } from 'lucide-react';
 import docs from '@/content/docs.generated.json';
-import { formatBytes } from '@/lib/format';
 import { asset } from '@/lib/assets';
 import { DocViewer } from './ui/DocViewer';
 import { Reveal } from './ui/Reveal';
@@ -19,6 +18,14 @@ type Doc = {
 
 const documents = docs.documents as Doc[];
 
+/** Etiqueta comercial por documento (sin jerga de producción). */
+const DOC_KIND: Record<string, string> = {
+  producto: 'Producto',
+  seguridad: 'Seguridad',
+  despliegue: 'Despliegue',
+  propuesta: 'Propuesta',
+};
+
 export function DocumentsSection() {
   const [openDoc, setOpenDoc] = useState<Doc | null>(null);
 
@@ -32,8 +39,8 @@ export function DocumentsSection() {
               El dossier técnico, en PDF real.
             </h2>
             <p className="section-sub">
-              Cuatro documentos generados con WeasyPrint desde HTML/CSS paged-media. Todo lo que un
-              equipo de TI necesita para evaluar sin pedir una llamada.
+              Todo lo que un comprador necesita para evaluar Llave sin pedir una llamada: qué es,
+              cómo protege, cómo se despliega y cómo se contrata.
             </p>
           </Reveal>
           <Reveal delay={0.1}>
@@ -49,10 +56,8 @@ export function DocumentsSection() {
             <Reveal key={doc.id} delay={(index % 2) * 0.08}>
               <article className="doc-card">
                 <div className="doc-head">
-                  <span className="doc-kind">PDF · {doc.id}</span>
-                  <span className="doc-meta">
-                    {doc.pages} páginas · {formatBytes(doc.bytes)}
-                  </span>
+                  <span className="doc-kind">{DOC_KIND[doc.id] ?? doc.id}</span>
+                  <span className="doc-meta">{doc.pages} páginas</span>
                 </div>
                 <h3>{doc.title}</h3>
                 <p>{doc.summary}</p>
@@ -73,7 +78,7 @@ export function DocumentsSection() {
 
         <p style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 26, color: 'var(--faint)', fontSize: 12.5 }}>
           <FileText size={14} aria-hidden="true" />
-          Los documentos son públicos: no contienen credenciales, datos personales ni hallazgos de seguridad.
+          Documentos públicos, listos para compartir con tu equipo.
         </p>
       </div>
 
