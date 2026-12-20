@@ -39,6 +39,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: OG_IMAGE,
+        type: 'image/jpeg',
         width: 1200,
         height: 630,
         alt: 'Llave - Tu segundo factor, bajo tu control',
