@@ -1,0 +1,235 @@
+{
+  "generatedAt": "2026-12-20T04:45:46.572Z",
+  "baseUrl": "http://localhost:8081",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "entries": [
+    {
+      "name": "01-setup",
+      "file": "screens/01-setup.png",
+      "screen": "Creación de PIN (primer inicio)",
+      "url": "http://localhost:8081/",
+      "capturedAt": "2026-12-20T04:45:03.471Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "notes": ""
+    },
+    {
+      "name": "08-tutorial",
+      "file": "screens/08-tutorial.png",
+      "screen": "Tutorial guiado: menú de temas",
+      "url": "http://localhost:8081/",
+      "capturedAt": "2026-12-20T04:45:05.953Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "notes": ""
+    },
+    {
+      "name": "10-vacio",
+      "file": "screens/10-vacio.png",
+      "screen": "Estado vacío de la lista de cuentas",
+      "url": "http://localhost:8081/",
+      "capturedAt": "2026-12-20T04:45:07.087Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "notes": ""
+    },
+    {
+      "name": "vacio-card",
+      "file": "screens/fragments/vacio-card.png",
+      "screen": "Tarjeta de estado vacío",
+      "url": "http://localhost:8081/",
+      "capturedAt": "2026-12-20T04:45:07.526Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fragment": true,
+      "notes": ""
+    },
+    {
+      "name": "05-agregar",
+      "file": "screens/05-agregar.png",
+      "screen": "Alta de cuenta desde URI otpauth",
+      "url": "http://localhost:8081/",
+      "capturedAt": "2026-12-20T04:45:09.022Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "notes": ""
+    },
+    {
+      "name": "add-preview",
+      "file": "screens/fragments/add-preview.png",
+      "screen": "Vista previa del código al agregar",
+      "url": "http://localhost:8081/",
+      "capturedAt": "2026-12-20T04:45:09.588Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fragment": true,
+      "notes": ""
+    },
+    {
+      "name": "03-cuentas",
+      "file": "screens/03-cuentas.png",
+      "screen": "Lista con tres cuentas y códigos TOTP activos",
+      "url": "http://localhost:8081/",
+      "capturedAt": "2026-12-20T04:45:36.127Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "notes": ""
+    },
+    {
+      "name": "otp-card",
+      "file": "screens/fragments/otp-card.png",
+      "screen": "Tarjeta OTP con código y contador",
+      "url": "http://localhost:8081/",
+      "capturedAt": "2026-12-20T04:45:36.456Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fragment": true,
+      "notes": ""
+    },
+    {
+      "name": "account-row",
+      "file": "screens/fragments/account-row.png",
+      "screen": "Fila de cuenta con emisor y contador",
+      "url": "http://localhost:8081/",
+      "capturedAt": "2026-12-20T04:45:36.753Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fragment": true,
+      "notes": ""
+    },
+    {
+      "name": "04-ajustes",
+      "file": "screens/04-ajustes.png",
+      "screen": "Hoja de ajustes",
+      "url": "http://localhost:8081/",
+      "capturedAt": "2026-12-20T04:45:37.607Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "notes": ""
+    },
+    {
+      "name": "settings-chips",
+      "file": "screens/fragments/settings-chips.png",
+      "screen": "Chips y opciones de ajustes",
+      "url": "http://localhost:8081/",
+      "capturedAt": "2026-12-20T04:45:37.884Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fragment": true,
+      "notes": ""
+    },
+    {
+      "name": "07-respaldo",
+      "file": "screens/07-respaldo.png",
+      "screen": "Pantalla de respaldo cifrado",
+      "url": "http://localhost:8081/",
+      "capturedAt": "2026-12-20T04:45:39.252Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "notes": ""
+    },
+    {
+      "name": "06-servicio",
+      "file": "screens/06-servicio.png",
+      "screen": "Configuración del servicio soberano (URL demo)",
+      "url": "http://localhost:8081/",
+      "capturedAt": "2026-12-20T04:45:42.133Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "notes": ""
+    },
+    {
+      "name": "service-card",
+      "file": "screens/fragments/service-card.png",
+      "screen": "Tarjeta de servidor del servicio soberano",
+      "url": "http://localhost:8081/",
+      "capturedAt": "2026-12-20T04:45:42.290Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fragment": true,
+      "notes": ""
+    },
+    {
+      "name": "09-reposo",
+      "file": "screens/09-reposo.png",
+      "screen": "Pantalla de reposo tras inactividad",
+      "url": "http://localhost:8081/",
+      "capturedAt": "2026-12-20T04:45:43.019Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "notes": ""
+    },
+    {
+      "name": "02-unlock",
+      "file": "screens/02-unlock.png",
+      "screen": "Desbloqueo con PIN",
+      "url": "http://localhost:8081/",
+      "capturedAt": "2026-12-20T04:45:43.645Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "notes": ""
+    },
+    {
+      "name": "pinpad",
+      "file": "screens/fragments/pinpad.png",
+      "screen": "Teclado numérico (pinpad)",
+      "url": "http://localhost:8081/",
+      "capturedAt": "2026-12-20T04:45:44.004Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fragment": true,
+      "notes": ""
+    },
+    {
+      "name": "gradient-button",
+      "file": "screens/fragments/gradient-button.png",
+      "screen": "Botón degradado primario",
+      "url": "http://localhost:8081/",
+      "capturedAt": "2026-12-20T04:45:46.328Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fragment": true,
+      "notes": ""
+    }
+  ],
+  "notes": []
+}

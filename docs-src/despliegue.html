@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Llave · Guía de despliegue</title>
+<link rel="stylesheet" href="doc.css">
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-brand"><span class="dot"></span> Llave</div>
+  <div>
+    <div class="cover-kicker">Guía pública de despliegue · Documento público</div>
+    <h1>Tu servidor, tu bóveda, tus reglas.</h1>
+    <p class="cover-sub">Cómo levantar el servicio soberano de Llave (Rust + SQLite), conectar la app y operar la bóveda de respaldos sin exponer secretos.</p>
+  </div>
+  <div class="cover-meta">
+    <div>Documento<strong>Despliegue</strong></div>
+    <div>Versión<strong>1.0 · Diciembre 2026</strong></div>
+    <div>Clasificación<strong>Público</strong></div>
+  </div>
+</div>
+
+<div class="doc-title-marker">Despliegue</div>
+
+<section>
+  <div class="kicker">Guía pública</div>
+  <h2 id="requisitos">1 · Requisitos</h2>
+  <p class="lead">El servicio es un binario Rust con una base SQLite. No requiere contenedores, nube ni base de datos administrada.</p>
+  <table>
+    <thead><tr><th>Componente</th><th>Requisito</th></tr></thead>
+    <tbody>
+      <tr><td>Servidor</td><td>Linux (o macOS) con Rust estable para compilar, o el binario ya compilado</td></tr>
+      <tr><td>Datos</td><td>Directorio escribible para SQLite (WAL) y para las claves locales</td></tr>
+      <tr><td>Red</td><td>Puerto accesible desde los teléfonos (por defecto 8787), en red privada o detrás de HTTPS</td></tr>
+      <tr><td>Cliente</td><td>App Llave (Android / iOS; versión web para demostración)</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><strong>Compilación.</strong> <span class="mono">cd backend-rust &amp;&amp; cargo build --release</span> produce el binario; <span class="mono">cargo test</span> ejecuta la suite del proyecto (19 pruebas).</div>
+</section>
+
+<div class="toc">
+  <h2>Contenido</h2>
+  <ol>
+    <li><a href="#requisitos">Requisitos</a></li>
+    <li><a href="#variables">Variables de entorno</a></li>
+    <li><a href="#arranque">Arranque del servicio</a></li>
+    <li><a href="#conexion">Conectar la app</a></li>
+    <li><a href="#respaldos">Respaldos y bóveda</a></li>
+    <li><a href="#red">Red, límites y recomendaciones</a></li>
+    <li><a href="#operacion">Operación</a></li>
+  </ol>
+</div>
+
+<section class="page-break">
+  <h2 id="variables">2 · Variables de entorno</h2>
+  <p>Todas son opcionales en desarrollo. En producción, las marcadas como recomendadas deben definirse con valores largos y aleatorios.</p>
+  <table>
+    <thead><tr><th>Variable</th><th>Por defecto</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">HOST / PORT</td><td>0.0.0.0 / 8787</td><td>Escucha del servicio (validados)</td></tr>
+      <tr><td class="mono">KEYS_DIR</td><td>./.keys</td><td>Clave maestra AES-256 y semilla Ed25519 (modo 0600)</td></tr>
+      <tr><td class="mono">DATA_DIR</td><td>./.data</td><td>Base SQLite <span class="mono">llave.sqlite3</span> (WAL)</td></tr>
+      <tr><td class="mono">ADMIN_TOKEN</td><td>vacío</td><td>Acceso a auditoría, inscripción de integraciones y bóveda</td></tr>
+      <tr><td class="mono">BACKUP_TOKEN</td><td>vacío</td><td>Operaciones de bóveda de respaldos</td></tr>
+      <tr><td class="mono">BACKUP_TOKEN_SCOPED</td><td>false</td><td>Exige token derivado por cuenta en la bóveda</td></tr>
+      <tr><td class="mono">ENROLL_TOKEN</td><td>vacío</td><td>Si existe, la inscripción exige token</td></tr>
+      <tr><td class="mono">ALLOWED_ORIGIN</td><td>http://localhost:8081</td><td>Origen CORS permitido</td></tr>
+      <tr><td class="mono">PUBLIC_URL</td><td>vacío</td><td>URL pública embebida en los QR de integración</td></tr>
+      <tr><td class="mono">JWT_TTL_SEC</td><td>300</td><td>Vida del JWT de sesión</td></tr>
+      <tr><td class="mono">BACKUP_MAX_BYTES</td><td>262144</td><td>Tamaño máximo del sobre de respaldo</td></tr>
+      <tr><td class="mono">MAX_ACCOUNTS</td><td>10000</td><td>Tope de cuentas (anti-DoS)</td></tr>
+      <tr><td class="mono">TRUST_PROXY</td><td>false</td><td>Usa el último salto de X-Forwarded-For (solo tras proxy propio)</td></tr>
+      <tr><td class="mono">REQUIRE_HTTPS</td><td>false</td><td>Rechaza peticiones sin HTTPS y exige PUBLIC_URL</td></tr>
+      <tr><td class="mono">RATE_GLOBAL_MAX / RATE_IP_MAX / RATE_ACCOUNT_MAX / RATE_WINDOW_MS</td><td>300 / 30 / 10 / 60000</td><td>Límites de la ventana deslizante</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Nunca se publican valores reales de tokens ni claves. Los valores por defecto son los mismos que documenta el README del backend.</p>
+</section>
+
+<section>
+  <h2 id="arranque">3 · Arranque del servicio</h2>
+  <ol>
+    <li>Compilar: <span class="mono">cargo build --release</span> en <span class="mono">backend-rust/</span>.</li>
+    <li>Definir al menos <span class="mono">ADMIN_TOKEN</span> y <span class="mono">BACKUP_TOKEN</span> para producción.</li>
+    <li>Ejecutar: <span class="mono">cargo run --release</span> (o el binario compilado).</li>
+    <li>Verificar: <span class="mono">curl http://localhost:8787/health</span>.</li>
+  </ol>
+  <p>La API pública expone <span class="mono">/health</span>, <span class="mono">/api/public-key</span>, <span class="mono">/api/enroll</span>, <span class="mono">/api/verify</span>, <span class="mono">/api/session</span>, la bóveda <span class="mono">/api/backup</span> y la auditoría administrativa <span class="mono">/api/audit</span>.</p>
+</section>
+
+<section>
+  <h2 id="conexion">4 · Conectar la app</h2>
+  <p>En el teléfono: <strong>Ajustes → Servicio soberano</strong>.</p>
+  <ol>
+    <li>Escribir la URL del servidor, por ejemplo <span class="mono">http://192.168.1.10:8787</span> en red local, o <span class="mono">https://llave.empresa.example</span> en producción.</li>
+    <li>Guardar la URL. La app valida el esquema: HTTPS siempre; HTTP solo para localhost o red privada.</li>
+    <li>Inscribir una cuenta desde el flujo del servicio (el servidor devuelve la semilla una sola vez y la app la guarda cifrada).</li>
+    <li>Validar un código para confirmar la sincronización del reloj; el diagnóstico TOTP muestra el desfase y permite corregirlo.</li>
+  </ol>
+  <div class="fig-row">
+    <figure><img src="../public/screens/06-servicio.png" alt="Configuración del servicio soberano en la app"><figcaption>Servicio soberano en la app.</figcaption></figure>
+    <figure><img src="../public/screens/05-agregar.png" alt="Alta de cuenta con URI otpauth"><figcaption>Alta manual desde URI otpauth.</figcaption></figure>
+  </div>
+</section>
+
+<section class="page-break">
+  <h2 id="respaldos">5 · Respaldos y bóveda</h2>
+  <p>El respaldo se genera en el dispositivo y sale cifrado con el PIN del usuario (PBKDF2-HMAC-SHA256, 310 000 iteraciones, sal aleatoria). Dos destinos:</p>
+  <ul class="fact-list">
+    <li><strong>Archivo:</strong> se guarda o comparte desde el teléfono; se reimporta pegando o eligiendo el texto.</li>
+    <li><strong>Bóveda:</strong> se deposita en el servicio propio con <span class="mono">PUT /api/backup</span> y se recupera con <span class="mono">GET /api/backup?accountId=…</span>. El servidor solo ve el sobre cifrado y aplica <span class="mono">BACKUP_MAX_BYTES</span>.</li>
+  </ul>
+  <p>La bóveda no puede descifrar el respaldo. Si el usuario pierde su PIN, el respaldo no se puede recuperar: ese es el precio de que el servidor no pueda leerlo.</p>
+  <div class="callout"><strong>Recomendación.</strong> Respaldar también el directorio de datos y de claves del servidor; sin esa base no hay servicio, aunque el contenido de los sobres siga siendo ilegible para quien los copie.</div>
+</section>
+
+<section>
+  <h2 id="red">6 · Red, límites y recomendaciones</h2>
+  <ul class="fact-list">
+    <li>Preferir red privada / VPN. Si se expone, hacerlo detrás de HTTPS con proxy inverso propio y <span class="mono">REQUIRE_HTTPS=true</span>.</li>
+    <li>Ajustar <span class="mono">ALLOWED_ORIGIN</span> a la web interna real si aplica.</li>
+    <li>Dimensionar la bóveda: <span class="mono">BACKUP_MAX_BYTES</span> (256 KB por defecto) y <span class="mono">MAX_ACCOUNTS</span>.</li>
+    <li>Revisar los límites de la ventana deslizante según el tamaño de la plantilla.</li>
+    <li>El JWT vive 300 s por defecto: sesiones cortas, menos exponenciación.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 id="operacion">7 · Operación</h2>
+  <ul class="fact-list">
+    <li>Sin servicio externo: la aplicación genera códigos aunque el servidor esté apagado.</li>
+    <li>Auditoría administrativa vía <span class="mono">GET /api/audit</span> con <span class="mono">ADMIN_TOKEN</span>.</li>
+    <li>Monitorear <span class="mono">/health</span> y el crecimiento de la base SQLite.</li>
+    <li>Rotar tokens, revisar permisos de <span class="mono">.keys</span> y mantener copias coherentes de la base.</li>
+    <li>Actualizar el binario con la misma configuración; la base WAL es compatible entre versiones del mismo esquema.</li>
+  </ul>
+  <div class="contact-box">
+    <h2>Contacto</h2>
+    <p>Soporte de despliegue y consultas comerciales:</p>
+    <p class="contact-email">llave.app@atomicmail.io</p>
+  </div>
+  <div class="public-stamp">Documento público · Llave · Diciembre 2026</div>
+</section>
+
+</body>
+</html>

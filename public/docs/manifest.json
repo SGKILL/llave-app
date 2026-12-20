@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-12-20T04:46:47Z",
+  "documents": [
+    {
+      "id": "producto",
+      "title": "Dossier de producto",
+      "file": "/docs/llave-producto.pdf",
+      "summary": "Qué es Llave, capacidades reales del autenticador, experiencia de uso y casos de empresa.",
+      "pages": 8,
+      "bytes": 1520287
+    },
+    {
+      "id": "seguridad",
+      "title": "Postura de seguridad",
+      "file": "/docs/llave-seguridad.pdf",
+      "summary": "Modelo de confianza local-first, qué protege la app, el servicio en Rust y qué no promete.",
+      "pages": 6,
+      "bytes": 415775
+    },
+    {
+      "id": "despliegue",
+      "title": "Guía de despliegue",
+      "file": "/docs/llave-despliegue.pdf",
+      "summary": "Requisitos, variables públicas, arranque, conexión de la app, bóveda de respaldos y operación.",
+      "pages": 5,
+      "bytes": 475025
+    },
+    {
+      "id": "propuesta",
+      "title": "Propuesta de implantación",
+      "file": "/docs/llave-propuesta.pdf",
+      "summary": "Para quién es, alcance, fases, entregables y lo que necesita el cliente. Sin precios inventados.",
+      "pages": 4,
+      "bytes": 29067
+    }
+  ]
+}

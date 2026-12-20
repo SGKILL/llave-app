@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Llave · Documento de producto</title>
+<link rel="stylesheet" href="doc.css">
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-brand"><span class="dot"></span> Llave</div>
+  <div>
+    <div class="cover-kicker">Dossier de producto · Documento público</div>
+    <h1>Autenticación de segundo factor, bajo tu control.</h1>
+    <p class="cover-sub">Autenticador TOTP soberano para empresas: códigos generados en el dispositivo, cifrado local y servidor propio. Sin nube de terceros.</p>
+  </div>
+  <div class="cover-meta">
+    <div>Documento<strong>Producto</strong></div>
+    <div>Versión<strong>1.0 · Diciembre 2026</strong></div>
+    <div>Clasificación<strong>Público</strong></div>
+  </div>
+</div>
+
+<div class="doc-title-marker">Producto</div>
+
+<section>
+  <div class="kicker">Llave · TOTP · RFC 6238</div>
+  <h2 id="resumen">Resumen ejecutivo</h2>
+  <p class="lead">Llave es un autenticador de doble factor (TOTP, RFC 6238) diseñado para organizaciones que no quieren que sus semillas de autenticación vivan en la nube de un tercero. El código se calcula en el teléfono del usuario; el servidor de la empresa es opcional y, cuando existe, nunca puede leer el contenido de los respaldos.</p>
+  <p>La solución se compone de una aplicación móvil multiplataforma (Expo / React Native) y un servicio HTTP propio escrito en Rust (Axum + SQLite). Ambos son desplegables en infraestructura de la organización: on-premise, en su propio cloud o en una red privada. No hay dependencia de proveedores extranjeros de identidad ni de bases de datos administradas.</p>
+  <div class="grid-2">
+    <div class="card">
+      <h3>En el dispositivo</h3>
+      <p>Generación TOTP local, cifrado AES-256-GCM de las semillas, PIN de 6 dígitos, biometría opcional y bloqueo automático.</p>
+    </div>
+    <div class="card">
+      <h3>En tu servidor</h3>
+      <p>Inscripción de cuentas, verificación de códigos, sesiones JWT EdDSA de vida corta y bóveda opaca de respaldos.</p>
+    </div>
+  </div>
+</section>
+
+<div class="toc">
+  <h2>Contenido</h2>
+  <ol>
+    <li><a href="#que-es">Qué es Llave</a></li>
+    <li><a href="#capacidades">Capacidades del autenticador</a></li>
+    <li><a href="#experiencia">Experiencia de uso</a></li>
+    <li><a href="#plataformas">Plataformas y despliegue</a></li>
+    <li><a href="#empresa">Casos de uso para empresa</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ol>
+</div>
+
+<section>
+  <h2 id="que-es">1 · Qué es Llave</h2>
+  <p>Llave añade un segundo factor a cualquier inicio de sesión que hable TOTP: VPN corporativas, paneles de administración, correo, intranets o cualquier proveedor de identidad compatible con <span class="mono">otpauth://</span>. El usuario escanea un QR o pega una URI, y el código de 6 dígitos se renueva cada 30 segundos en su teléfono.</p>
+  <p>Tres principios guían el diseño:</p>
+  <ul class="fact-list">
+    <li><strong>Local primero.</strong> La semilla se guarda cifrada en el dispositivo y el código se calcula ahí. Sin internet, Llave sigue generando códigos.</li>
+    <li><strong>Soberanía.</strong> No hay nube ajena ni proveedor de identidad extranjero obligatorio. Si la organización quiere un servicio, se despliega el suyo.</li>
+    <li><strong>Bóveda opaca.</strong> Los respaldos viajan cifrados de extremo a extremo; el servidor almacena un blob que no puede descifrar.</li>
+  </ul>
+  <div class="callout"><strong>Documento público.</strong> Este dossier describe capacidades de producto. No contiene credenciales, hallazgos de seguridad ni datos personales.</div>
+</section>
+
+<section class="page-break">
+  <h2 id="capacidades">2 · Capacidades del autenticador</h2>
+  <p>Cada capacidad listada aquí corresponde a algo que la aplicación hace hoy, verificable en la aplicación en ejecución.</p>
+  <table>
+    <thead><tr><th>Capacidad</th><th>Detalle</th></tr></thead>
+    <tbody>
+      <tr><td>Estándar</td><td>TOTP (RFC 6238) con códigos de 6 dígitos y período de 30 s por defecto.</td></tr>
+      <tr><td>Configuración por cuenta</td><td>Algoritmo (SHA-1, SHA-256, SHA-512), dígitos y período ajustables; la URI <span class="mono">otpauth://</span> trae los valores correctos.</td></tr>
+      <tr><td>Organización</td><td>Cuentas agrupadas por emisor, con icono y tema propios por servicio.</td></tr>
+      <tr><td>Lectura del código</td><td>Contador circular de vigencia, copia al portapapeles y opción de ocultar códigos en pantalla.</td></tr>
+      <tr><td>Idioma y apariencia</td><td>Español; tema claro, oscuro o del sistema; escala tipográfica accesible.</td></tr>
+      <tr><td>Acompañamiento</td><td>Tutorial guiado por temas que resalta los elementos reales de la interfaz.</td></tr>
+      <tr><td>Cifrado local</td><td>AES-256-GCM para las semillas en reposo, con clave de datos envuelta por el PIN.</td></tr>
+      <tr><td>Respaldo</td><td>Exportación/importación cifrada (formato v2) y, opcionalmente, bóveda en el servicio propio.</td></tr>
+      <tr><td>Servicio soberano</td><td>Inscripción de cuentas, validación contra el servidor, diagnóstico de reloj y sesión JWT.</td></tr>
+    </tbody>
+  </table>
+  <div class="fig-row">
+    <figure><img src="../public/screens/05-agregar.png" alt="Pantalla de alta de cuenta con vista previa del código"><figcaption>Alta de cuenta desde una URI otpauth.</figcaption></figure>
+    <figure><img src="../public/screens/03-cuentas.png" alt="Lista de cuentas con tres códigos TOTP"><figcaption>Tres cuentas activas con contador.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2 id="experiencia">3 · Experiencia de uso</h2>
+  <p>El flujo diario es corto por diseño: abrir, desbloquear, leer o copiar el código. El primer inicio guía la creación del PIN y un tutorial opcional.</p>
+  <h3>Primer inicio</h3>
+  <p>El usuario elige un PIN de 6 dígitos que deriva una clave mediante PBKDF2. Esa clave envuelve la clave de datos que cifra las semillas. El PIN nunca se guarda en texto plano: se guarda un registro derivado con sal aleatoria.</p>
+  <h3>Uso diario</h3>
+  <p>Cada cuenta muestra su emisor, el código de 6 dígitos y un contador circular. Tocar el código lo copia. Los códigos se pueden ocultar para evitar miradas laterales. Al pasar a segundo plano o tras 60 segundos de inactividad, la app se bloquea; también existe una pantalla de reposo por inactividad prolongada.</p>
+  <div class="fig-row">
+    <figure><img src="../public/screens/02-unlock.png" alt="Pantalla de desbloqueo con teclado numérico"><figcaption>Desbloqueo con PIN.</figcaption></figure>
+    <figure><img src="../public/screens/08-tutorial.png" alt="Menú del tutorial guiado por temas"><figcaption>Tutorial guiado por temas.</figcaption></figure>
+    <figure><img src="../public/screens/09-reposo.png" alt="Pantalla de reposo con reloj y frase"><figcaption>Reposo por inactividad.</figcaption></figure>
+  </div>
+  <h3>Respaldo</h3>
+  <p>El respaldo se cifra con el PIN del usuario (PBKDF2-HMAC-SHA256, 310 000 iteraciones, sal aleatoria) antes de salir del dispositivo. Se puede guardar como archivo o depositarlo en la bóveda del servicio propio, que solo almacena el sobre cifrado. Llave importa también respaldos del formato v1 para no perder datos.</p>
+</section>
+
+<section class="page-break">
+  <h2 id="plataformas">4 · Plataformas y despliegue</h2>
+  <table>
+    <thead><tr><th>Componente</th><th>Tecnología</th><th>Dónde vive</th></tr></thead>
+    <tbody>
+      <tr><td>App Llave</td><td>Expo / React Native (TS), criptografía local con @noble</td><td>Teléfonos Android/iOS de los usuarios; versión web para demostración</td></tr>
+      <tr><td>Servicio soberano</td><td>Rust · Axum · SQLite (WAL)</td><td>Servidor de la organización (on-premise o cloud propio)</td></tr>
+      <tr><td>Sesión</td><td>JWT EdDSA (Ed25519), vida corta</td><td>Emitido por el servicio, validado en cada petición</td></tr>
+      <tr><td>Bóveda de respaldos</td><td>Sobres AES-256-GCM cifrados en el cliente</td><td>Misma base SQLite del servicio, con límite de tamaño</td></tr>
+    </tbody>
+  </table>
+  <p>El servicio se configura desde la propia app (Ajustes → Servicio soberano) apuntando a <span class="mono">http(s)://servidor:8787</span>. En red local se admite HTTP; fuera de ella la app exige HTTPS. El despliegue típico es un binario Rust + un archivo SQLite, sin contenedores obligatorios ni servicios externos.</p>
+  <div class="fig-row">
+    <figure><img src="../public/screens/06-servicio.png" alt="Pantalla de configuración del servicio soberano"><figcaption>Servicio soberano en la app.</figcaption></figure>
+    <figure><img src="../public/screens/07-respaldo.png" alt="Pantalla de respaldo cifrado"><figcaption>Respaldo cifrado.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2 id="empresa">5 · Casos de uso para empresa</h2>
+  <ul class="fact-list">
+    <li><strong>Accesos internos y VPN.</strong> Segundo factor para túneles, bastiones y escritorios remotos que ya soportan TOTP.</li>
+    <li><strong>Paneles de administración.</strong> Protección de consolas cloud, hipervisores, monitoreo y herramientas internas.</li>
+    <li><strong>Cumplimiento de 2FA.</strong> Refuerzo de políticas de acceso sin adoptar un proveedor de identidad externo.</li>
+    <li><strong>Operaciones aisladas o air-gapped.</strong> Los códigos se generan sin conexión; el servicio es opcional.</li>
+    <li><strong>Bóveda corporativa de respaldos.</strong> Respaldos cifrados en infraestructura propia, sin que el servidor pueda leerlos.</li>
+  </ul>
+  <div class="callout"><strong>No prometemos magia.</strong> Si el dispositivo del usuario está comprometido, ningún autenticador puede garantizar la confidencialidad de la semilla. Llave reduce la superficie con cifrado local, bloqueo y anti-capturas, y documenta sus límites con honestidad.</div>
+</section>
+
+<section>
+  <div class="contact-box">
+    <h2 id="contacto">6 · Contacto</h2>
+    <p>Para una demostración guiada, un piloto o una propuesta de despliegue:</p>
+    <p class="contact-email">llave.app@atomicmail.io</p>
+    <p>Datos comerciales centralizados en <span class="mono">src/content/site.ts</span> del sitio de presentación.</p>
+  </div>
+  <div class="public-stamp">Documento público · Llave · Diciembre 2026</div>
+</section>
+
+</body>
+</html>

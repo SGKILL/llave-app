@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Llave · Documento de seguridad</title>
+<link rel="stylesheet" href="doc.css">
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-brand"><span class="dot"></span> Llave</div>
+  <div>
+    <div class="cover-kicker">Postura de seguridad · Documento público</div>
+    <h1>Qué protege Llave, y qué no promete.</h1>
+    <p class="cover-sub">Modelo de confianza local-first, cifrado en reposo, bóveda opaca y despliegue soberano. Sin CVEs, sin detalles internos de explotación.</p>
+  </div>
+  <div class="cover-meta">
+    <div>Documento<strong>Seguridad</strong></div>
+    <div>Versión<strong>1.0 · Diciembre 2026</strong></div>
+    <div>Clasificación<strong>Público</strong></div>
+  </div>
+</div>
+
+<div class="doc-title-marker">Seguridad</div>
+
+<section>
+  <div class="kicker">Modelo de confianza</div>
+  <h2 id="modelo">1 · Modelo de confianza local-first</h2>
+  <p class="lead">La semilla TOTP nace y vive en el teléfono. El servidor de la organización es una pieza opcional: ayuda a inscribir cuentas, validar códigos y custodiar un sobre de respaldo que no puede abrir.</p>
+  <table>
+    <thead><tr><th>Elemento</th><th>Quién lo controla</th><th>Qué ve el servidor</th></tr></thead>
+    <tbody>
+      <tr><td>Semilla TOTP</td><td>El usuario, cifrada en su dispositivo</td><td>Nada: nunca viaja en claro</td></tr>
+      <tr><td>Código de 6 dígitos</td><td>Se calcula localmente</td><td>Solo el código enviado para verificar</td></tr>
+      <tr><td>PIN</td><td>El usuario</td><td>Nada: no se envía</td></tr>
+      <tr><td>Respaldo cifrado</td><td>El usuario, con su PIN</td><td>Un sobre AES-256-GCM opaco</td></tr>
+      <tr><td>Sesiones</td><td>El servicio propio</td><td>JWT EdDSA de vida corta</td></tr>
+      <tr><td>Claves del servicio</td><td>La organización</td><td>Archivos locales con permisos 0600</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><strong>Principio.</strong> Ningún componente externo puede reconstruir la semilla del usuario. Ni el servidor, ni la bóveda, ni un proveedor de nube.</div>
+</section>
+
+<div class="toc">
+  <h2>Contenido</h2>
+  <ol>
+    <li><a href="#modelo">Modelo de confianza local-first</a></li>
+    <li><a href="#protege">Qué protege</a></li>
+    <li><a href="#backend">El servicio en Rust</a></li>
+    <li><a href="#no-promete">Qué no promete</a></li>
+    <li><a href="#practicas">Buenas prácticas de despliegue</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ol>
+</div>
+
+<section class="page-break">
+  <h2 id="protege">2 · Qué protege</h2>
+
+  <h3>Cifrado en reposo · AES-256-GCM</h3>
+  <p>Las semillas y los metadatos sensibles se guardan cifrados con AES-256-GCM (IV aleatorio de 12 bytes, autenticación integrada). Un sobre manipulado falla al descifrar; no hay degradación silenciosa.</p>
+
+  <h3>PIN local + PBKDF2 · clave de datos envuelta</h3>
+  <p>El PIN de 6 dígitos no se almacena. Deriva una clave mediante PBKDF2 con sal aleatoria, y esa clave envuelve la clave de datos que cifra las semillas. Al bloquearse la app, la clave de datos se borra de la memoria: sin PIN no hay acceso al contenido. Llave mantiene migración desde el esquema de PIN anterior.
+
+  <h3>Biometría opcional · SecureStore autenticado</h3>
+  <p>Si el dispositivo lo soporta, se puede habilitar Face ID, Touch ID o huella como atajo. El espejo biométrico vive en un almacén seguro que exige autenticación del sistema operativo. El PIN sigue siendo el respaldo y nunca se guarda en el llavero.
+
+  <h3>Bloqueo automático</h3>
+  <p>La app se bloquea al pasar a segundo plano y tras 60 segundos de inactividad. Una pantalla de reposo cubre la interfaz tras inactividad prolongada. Cada bloqueo vuelve a pedir el PIN.
+
+  <h3>Anti-capturas</h3>
+  <p>En móvil, Llave activa la protección contra capturas de pantalla del sistema operativo. En navegador la protección no existe por diseño de la plataforma; la interfaz lo indica en lugar de fingirla.
+
+  <h3>Respaldo cifrado v2</h3>
+  <p>Los respaldos nuevos usan PBKDF2-HMAC-SHA256 con sal aleatoria y 310 000 iteraciones antes de cifrar. Los respaldos del formato v1 (SHA-1, 100 000 iteraciones) se pueden importar para no perder datos; el formato viejo no se genera más.
+
+  <h3>Bóveda opaca</h3>
+  <p>El servicio propio guarda el sobre de respaldo con un límite de tamaño y lo devuelve bajo demanda. No tiene la clave del usuario: no puede leer su contenido. La bóveda puede exigir token y limitarse por cuenta.</p>
+
+  <div class="fig-row">
+    <figure><img src="../public/screens/07-respaldo.png" alt="Pantalla de respaldo cifrado de Llave"><figcaption>Respaldo cifrado en la app.</figcaption></figure>
+    <figure><img src="../public/screens/04-ajustes.png" alt="Hoja de ajustes con apariencia y biometría"><figcaption>Ajustes: apariencia, códigos y biometría.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2 id="backend">3 · El servicio en Rust</h2>
+  <p>El backend propio (<span class="mono">backend-rust/</span>) expone una API HTTP mínima: inscripción de cuentas, verificación de códigos TOTP, validación de sesión, bóveda de respaldos y auditoría administrativa. Su postura pública:</p>
+  <table>
+    <thead><tr><th>Control</th><th>Implementación</th></tr></thead>
+    <tbody>
+      <tr><td>Tokens de sesión</td><td>JWT EdDSA (Ed25519) con <span class="mono">iss</span>, <span class="mono">aud</span>, <span class="mono">kid</span> verificado y algoritmo fijado; vida corta (300 s por defecto).</td></tr>
+      <tr><td>Límites de peticiones</td><td>Ventana deslizante por IP, cuenta y global (30 / 10 / 300 por minuto por defecto), con poda de claves.</td></tr>
+      <tr><td>Cifrado</td><td>AES-256-GCM para semillas y sobres; comparaciones de token en tiempo constante.</td></tr>
+      <tr><td>Claves</td><td>Archivo local con permisos <span class="mono">0600</span>, maestra con <span class="mono">zeroize</span> al liberarse.</td></tr>
+      <tr><td>Entradas</td><td>Validación por tipo, formato y longitud; consultas SQLite preparadas; cuerpo limitado (8 KB; 256 KB solo en bóveda).</td></tr>
+      <tr><td>Errores</td><td>Taxonomía tipada con códigos estables, sin filtrar detalles internos; trazas con request id.</td></tr>
+      <tr><td>Transporte</td><td>Cabeceras de seguridad en todas las respuestas; HTTPS opcionalmente obligatorio en producción; URL del servicio validada (HTTP solo localhost o red privada).</td></tr>
+      <tr><td>Base de datos</td><td>SQLite en modo WAL, con auditoría acotada y control de replay.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Los detalles operativos y las variables de entorno públicas están en el documento de despliegue y en el README del backend.</p>
+</section>
+
+<section>
+  <h2 id="no-promete">4 · Qué no promete</h2>
+  <ul class="fact-list">
+    <li><strong>No protege un dispositivo comprometido.</strong> Malware con acceso al proceso de la app o al sistema operativo desbloqueado puede comprometer la semilla. Ningún autenticador de software puede prometer lo contrario.</li>
+    <li><strong>No sustituye una contraseña.</strong> TOTP es un segundo factor; Llave no gestiona contraseñas.
+    </li>
+    <li><strong>No es una PKI ni un proveedor de identidad.</strong> Llave emite sesiones cortas propias, no identidades federadas.
+    </li>
+    <li><strong>No certifica cumplimiento por sí sola.</strong> Ayuda a implementar 2FA, pero la evaluación de controles corresponde a cada organización.
+    </li>
+    <li><strong>No hay magia contra phishing sofisticado.</strong> Un código TOTP puede ser interceptado en tiempo real; se recomienda combinarlo con buenas prácticas de acceso.
+    </li>
+    <li><strong>La protección anti-capturas no existe en navegador.</strong> La interfaz lo declara en lugar de ocultarlo.
+    </li>
+  </ul>
+</section>
+
+<section class="page-break">
+  <h2 id="practicas">5 · Buenas prácticas de despliegue</h2>
+  <ul class="fact-list">
+    <li>Servir el servicio detrás de HTTPS y una red privada o VPN; no exponerlo directamente a internet sin proxy propio.</li>
+    <li>Definir <span class="mono">ADMIN_TOKEN</span> y <span class="mono">BACKUP_TOKEN</span> largos y aleatorios; habilitar <span class="mono">BACKUP_TOKEN_SCOPED</span> si la bóveda atiende varias cuentas.</li>
+    <li>Activar <span class="mono">REQUIRE_HTTPS=true</span> con <span class="mono">PUBLIC_URL</span> cuando haya dominio público.</li>
+    <li>Custodiar el directorio de claves (<span class="mono">.keys</span>) y el de datos (<span class="mono">.data</span>) con permisos restringidos y respaldo propio.</li>
+    <li>Respaldar la base SQLite de forma coherente (copia con WAL checkpoint o herramientas del motor).</li>
+    <li>Rotar tokens administrativos y de bóveda; revisar <span class="mono">/api/audit</span>.</li>
+    <li>Mantener los dispositivos de los usuarios actualizados y con pantalla de bloqueo del sistema activa.</li>
+  </ul>
+  <div class="callout"><strong>Postura honesta.</strong> La seguridad es una cadena: Llave protege la semilla, el sobre y la sesión; el sistema operativo, la red y la higiene del usuario completan el resto.</div>
+</section>
+
+<section>
+  <div class="contact-box">
+    <h2 id="contacto">6 · Contacto</h2>
+    <p>Consultas de seguridad y despliegue:</p>
+    <p class="contact-email">llave.app@atomicmail.io</p>
+    <p>Este documento es público y no contiene hallazgos, CVE ni detalles internos.</p>
+  </div>
+  <div class="public-stamp">Documento público · Llave · Diciembre 2026</div>
+</section>
+
+</body>
+</html>

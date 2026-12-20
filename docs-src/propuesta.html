@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Llave · Propuesta de implantación</title>
+<link rel="stylesheet" href="doc.css">
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-brand"><span class="dot"></span> Llave</div>
+  <div>
+    <div class="cover-kicker">Propuesta comercial · Documento público</div>
+    <h1>Segundo factor soberano para tu organización.</h1>
+    <p class="cover-sub">Alcance de una implantación de Llave: piloto, despliegue y soporte, con entregables claros y sin precios inventados.</p>
+  </div>
+  <div class="cover-meta">
+    <div>Documento<strong>Propuesta</strong></div>
+    <div>Versión<strong>1.0 · Diciembre 2026</strong></div>
+    <div>Clasificación<strong>Público</strong></div>
+  </div>
+</div>
+
+<div class="doc-title-marker">Propuesta</div>
+
+<section>
+  <div class="kicker">Propuesta</div>
+  <h2 id="para-quien">1 · Para quién es</h2>
+  <p class="lead">Para organizaciones que quieren doble factor TOTP sin entregar sus semillas a una nube extranjera, y que valoran poder alojar el servicio en su propia infraestructura.</p>
+  <ul class="fact-list">
+    <li>Equipos de TI o seguridad con servidores propios (on-premise o cloud propio).</li>
+    <li>Empresas con requisitos de soberanía, aislamiento de red o cumplimiento interno de 2FA.</li>
+    <li>Operaciones con accesos VPN, paneles administrativos o intranets que ya soportan TOTP.</li>
+    <li>Organizaciones que quieren una bóveda de respaldos cifrados bajo su control.</li>
+  </ul>
+</section>
+
+<div class="toc">
+  <h2>Contenido</h2>
+  <ol>
+    <li><a href="#para-quien">Para quién es</a></li>
+    <li><a href="#alcance">Alcance de una implantación</a></li>
+    <li><a href="#fases">Fases</a></li>
+    <li><a href="#entregables">Entregables</a></li>
+    <li><a href="#cliente">Lo que necesita el cliente</a></li>
+    <li><a href="#siguiente">Siguiente paso</a></li>
+  </ol>
+</div>
+
+<section class="page-break">
+  <h2 id="alcance">2 · Alcance de una implantación</h2>
+  <table>
+    <thead><tr><th>Línea</th><th>Incluido</th></tr></thead>
+    <tbody>
+      <tr><td>Servicio soberano</td><td>Despliegue del backend Rust + SQLite en la infraestructura acordada, con HTTPS y red privada.</td></tr>
+      <tr><td>Aplicación</td><td>Distribución de la app Llave a los usuarios del piloto y guía de alta.</td></tr>
+      <tr><td>Integración</td><td>Conexión de la app al servicio (URL, tokens de bóveda) y prueba de inscripción/verificación.</td></tr>
+      <tr><td>Respaldos</td><td>Configuración de la bóveda opaca y del respaldo cifrado de extremo a extremo.</td></tr>
+      <tr><td>Documentación</td><td>Dossier de producto, seguridad y despliegue entregados a la organización.</td></tr>
+      <tr><td>Operación</td><td>Procedimientos de arranque, monitoreo, rotación de tokens y copia de la base.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Precios: <strong>A convenir</strong> según alcance, número de usuarios y modalidad de soporte.</p>
+</section>
+
+<section>
+  <h2 id="fases">3 · Fases</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Fase 1 · Piloto</h3>
+      <p>Servicio en un entorno de pruebas, un grupo reducido de usuarios, validación de los flujos de inscripción, códigos, respaldo y restauración. Duración a convenir.</p>
+    </div>
+    <div class="card">
+      <h3>Fase 2 · Despliegue</h3>
+      <p>Servicio en producción con HTTPS, alta de usuarios por oleadas, integración con los accesos TOTP existentes y procedimiento de soporte de primer nivel.</p>
+    </div>
+  </div>
+  <div class="grid-2" style="margin-top: 6mm;">
+    <div class="card">
+      <h3>Fase 3 · Soporte</h3>
+      <p>Acompañamiento operativo: rotación de tokens, respaldos, actualización del binario y revisión periódica de la auditoría administrativa. Modalidad y duración a convenir.</p>
+    </div>
+    <div class="card">
+      <h3>Fuera de alcance (salvo acuerdo)</h3>
+      <p>Desarrollo de funcionalidades nuevas, integraciones con proveedores de identidad, migraciones masivas de semillas desde otros autenticadores y certificaciones de terceros.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 id="entregables">4 · Entregables</h2>
+  <ul class="fact-list">
+    <li>Servicio soberano desplegado y verificado (<span class="mono">/health</span>, inscripción, verificación).</li>
+    <li>App configurada para la organización con guía de distribución.</li>
+    <li>Bóveda cifrada operativa con tokens definidos por la organización.</li>
+    <li>Documentación de producto, seguridad y despliegue.</li>
+    <li>Runbook de operación: arranque, límites, respaldos, rotación y auditoría.</li>
+    <li>Sesión de traspaso y checklist de aceptación del piloto.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 id="cliente">5 · Lo que necesita el cliente</h2>
+  <ul class="fact-list">
+    <li>Un servidor (o VM) con Linux y acceso al puerto acordado, en red privada o con proxy HTTPS.</li>
+    <li>Un responsable técnico para la ventana de despliegue y las pruebas.</li>
+    <li>Dispositivos de los usuarios del piloto con app instalable.</li>
+    <li>Decisión sobre tokens administrativos y de bóveda (los genera la organización).</li>
+    <li>Definición de la política de respaldo y retención de la base de datos.</li>
+  </ul>
+  <div class="callout"><strong>Sin dependencias ocultas.</strong> No se requiere nube de terceros, proveedor de identidad externo ni base de datos administrada.</div>
+</section>
+
+<section>
+  <h2 id="siguiente">6 · Siguiente paso</h2>
+  <p>Una demostración guiada de 45 minutos: alta de una cuenta, generación de códigos, respaldo cifrado, bóveda y sesión contra el servicio. Después, una propuesta concreta con alcance y cronograma.</p>
+  <div class="contact-box">
+    <h2>Contacto comercial</h2>
+    <p>Escríbenos para agendar la demo:</p>
+    <p class="contact-email">llave.app@atomicmail.io</p>
+    <p>Los datos comerciales del sitio se editan en <span class="mono">src/content/site.ts</span>.</p>
+  </div>
+  <div class="public-stamp">Documento público · Llave · Diciembre 2026</div>
+</section>
+
+</body>
+</html>

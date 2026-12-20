@@ -1,0 +1,17 @@
+# dependencias y salidas
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# generados por Next
+next-env.d.ts
+AGENTS.md
+
+# entorno
+.env
+.env.*
+!.env.example
+
+# sistema
+.DS_Store
