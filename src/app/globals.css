@@ -1652,6 +1652,8 @@ button {
 .intro-done {
   opacity: 0;
   visibility: hidden;
+  /* Cancela el auto-ocultado diferido: nunca debe reaparecer. */
+  animation: none;
 }
 
 @keyframes intro-auto-hide {
